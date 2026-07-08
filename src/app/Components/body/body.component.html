@@ -1,0 +1,29 @@
+<br>
+<div class="mb-3-sm">
+  <label class="form-label">Buscar por ID</label>
+  <input
+    type="number"
+    class="form-control"
+    placeholder="Ingrese un ID">
+    
+</div>
+<br>
+<div class="container">
+  <table class="table table-success table-striped">
+  <thead>
+    <tr>
+      
+      <th scope="col">id</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of arryCategorias">
+      <th scope="row">{{ item.id }}</th>
+      <td>{{ item.name }}</td>
+      <td>{{ item.descripcion }}</td>
+    </tr>
+  </tbody>
+</table>
+</div>
