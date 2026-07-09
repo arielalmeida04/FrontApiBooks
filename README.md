@@ -1,27 +1,151 @@
-# Client
+# FrontApiBooks — Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+Aplicación web desarrollada con **Angular** que consume una API REST para la gestión de un sistema de **libros y categorías**. Este repositorio contiene únicamente la capa **Frontend**; la API y la lógica de negocio se encuentran en el repositorio del backend.
 
-## Development server
+**Backend:** [ApiLibros](https://github.com/arielalmeida04/ApiLibros)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+---
 
-## Code scaffolding
+## Sobre el proyecto
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Proyecto full stack en desarrollo que implementa un **CRUD** para administrar **categorías** y **libros**. La arquitectura separa responsabilidades entre cliente (Angular) y servidor (Spring Boot), comunicándose mediante HTTP.
 
-## Build
+### Estado actual
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+| Módulo     | Estado                                              |
+|------------|-----------------------------------------------------|
+| Categorías | Listado de todas las categorías (GET) — implementado |
+| Categorías | Crear, editar y eliminar — en desarrollo            |
+| Libros     | Pendiente                                           |
 
-## Running unit tests
+En esta etapa, el frontend consume el endpoint de categorías, obtiene el listado completo y lo muestra en una tabla. También se preparó la consulta por ID como base para funcionalidades futuras.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Funcionalidades implementadas
 
-## Running end-to-end tests
+- Consumo de API REST con autenticación **Basic Auth**
+- Servicio dedicado para categorías (`CategoriasService`)
+- Visualización del listado en tabla responsive con **Bootstrap**
+- Estructura modular por componentes (`Navbar`, `Body`)
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+---
 
-## Further help
+## Stack tecnológico
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### Frontend (este repositorio)
+
+| Tecnología        | Versión   | Uso                                      |
+|-------------------|-----------|------------------------------------------|
+| Angular           | 16        | Framework SPA                            |
+| TypeScript        | 5.1       | Lenguaje principal                       |
+| Bootstrap         | 5.3       | Estilos y componentes UI                 |
+| RxJS              | 7.8       | Programación reactiva (Observables)      |
+| Angular HttpClient| —         | Comunicación con la API REST             |
+| Karma + Jasmine   | —         | Pruebas unitarias                        |
+
+### Backend ([ApiLibros](https://github.com/arielalmeida04/ApiLibros))
+
+| Tecnología              | Uso                                      |
+|-------------------------|------------------------------------------|
+| Java 17                 | Lenguaje                                 |
+| Spring Boot 3.5         | Framework backend                        |
+| Spring Data JPA         | Persistencia                             |
+| Spring Security         | Seguridad y autenticación                |
+| MySQL                   | Base de datos                            |
+| SpringDoc OpenAPI       | Documentación de la API                  |
+| JWT (jjwt)              | Tokens de autenticación                  |
+| Maven                   | Gestión de dependencias                  |
+
+---
+
+## Requisitos previos
+
+- [Node.js](https://nodejs.org/) (v18 o superior recomendado)
+- [npm](https://www.npmjs.com/) (incluido con Node.js)
+- [Angular CLI](https://angular.io/cli) 16.x
+- Backend **ApiLibros** corriendo en `http://localhost:8080`
+
+---
+
+## Cómo iniciar el proyecto
+
+### 1. Clonar el repositorio
+
+```bash
+git clone <url-de-este-repositorio>
+cd FrontApiBooks
+```
+
+### 2. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 3. Levantar el backend
+
+Cloná y ejecutá el backend desde [ApiLibros](https://github.com/arielalmeida04/ApiLibros). La API debe estar disponible en:
+
+```
+http://localhost:8080/v1/categorias
+```
+
+> **Nota:** El frontend usa autenticación Basic Auth con las credenciales `admin` / `admin` (configuradas en `CategoriasService`).
+
+### 4. Iniciar el servidor de desarrollo
+
+```bash
+npm start
+```
+
+O, de forma equivalente:
+
+```bash
+ng serve
+```
+
+La aplicación quedará disponible en **http://localhost:4200/**. Los cambios en el código se recargan automáticamente.
+
+---
+
+## Scripts disponibles
+
+| Comando         | Descripción                              |
+|-----------------|------------------------------------------|
+| `npm start`     | Servidor de desarrollo (`ng serve`)      |
+| `npm run build` | Compilación para producción              |
+| `npm test`      | Ejecución de pruebas unitarias           |
+| `npm run watch` | Compilación en modo watch (desarrollo)   |
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+├── app/
+│   ├── Components/
+│   │   ├── navbar/          # Barra de navegación
+│   │   └── body/              # Tabla de categorías
+│   ├── Services/
+│   │   └── categorias.service.ts   # Consumo de la API
+│   ├── app.component.*
+│   └── app.module.ts
+├── index.html
+├── main.ts
+└── styles.css
+```
+
+---
+
+## Próximos pasos
+
+- Completar el CRUD de categorías (crear, editar, eliminar)
+- Implementar el módulo de libros
+- Mejorar la búsqueda por ID en la interfaz
+- Agregar manejo de errores y estados de carga
+
+---
+
+## Autor
+
+**Ariel Almeida** — Proyecto de demostración full stack (Angular + Spring Boot + MySQL)
